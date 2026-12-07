@@ -1,4 +1,7 @@
 ---
+import { site } from "../site.config";
+import Holding from "../components/Holding.astro";
+
 interface Props {
   title: string;
   description?: string;
@@ -6,6 +9,9 @@ interface Props {
 }
 const { title, description = "Sean Barrett — design leader.", noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+// Case studies and the password page stay reachable while the site is under construction.
+const holding = site.underConstruction && !path.startsWith("/work") && !path.startsWith("/unlock");
+const hideFromSearch = noindex || site.underConstruction;
 const nav = [
   { href: "/", label: "Home" },
   { href: "/work/", label: "Work" },
@@ -18,13 +24,17 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === "Sean Barrett" ? title : `${title} · Sean Barrett`}</title>
+    <title>{holding || title === "Sean Barrett" ? "Sean Barrett" : `${title} · Sean Barrett`}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    {holding ? (
+      <main id="main"><Holding /></main>
+    ) : (
+    <>
     <header class="site-header">
       <a class="wordmark" href="/">Sean Barrett</a>
       <nav aria-label="Main">
@@ -48,5 +58,7 @@ const nav = [
     <footer class="site-footer">
       <p>© {new Date().getFullYear()} Sean Barrett · Baltimore</p>
     </footer>
+    </>
+    )}
   </body>
 </html>

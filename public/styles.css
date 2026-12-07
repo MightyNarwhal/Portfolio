@@ -41,3 +41,5 @@ button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: 6px; back
 button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; }
 .error { color: var(--error); font-weight: 600; }
 .plain { list-style: none; padding: 0; }
+.holding { max-width: 36rem; padding: 18vh 0 4rem; }
+.holding h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .25rem 0 .75rem; }
