@@ -1,0 +1,43 @@
+/* Placeholder styling: deliberately plain until the visual direction is agreed (phase 3). */
+:root {
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+  --bg: #ffffff;
+  --accent: #1f4fd1;
+  --line: #e2e2e2;
+  --error: #b00020;
+  --measure: 68ch;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, .site-header, .site-footer { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-bottom: 4rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+.site-header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.wordmark { font-weight: 700; text-decoration: none; color: var(--text); }
+.site-header ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.site-header a[aria-current="page"] { font-weight: 700; }
+.site-footer { color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 2rem; }
+.hero { padding: 3rem 0 2rem; max-width: var(--measure); }
+.hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15; }
+.eyebrow, .kind, .meta, .note { color: var(--muted); font-size: .9rem; }
+.lede { font-size: 1.15rem; }
+.cards { list-style: none; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+.card h2, .card h3 { margin: .25rem 0 .5rem; font-size: 1.2rem; }
+.case-study { max-width: var(--measure); }
+.case-study img { max-width: 100%; height: auto; }
+.unlock { max-width: 28rem; padding-top: 2rem; }
+.unlock form { display: grid; gap: .5rem; margin-top: 1rem; }
+input[type="password"] { font: inherit; padding: .6rem .7rem; border: 1px solid var(--muted); border-radius: 6px; }
+button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; justify-self: start; }
+button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; }
+.error { color: var(--error); font-weight: 600; }
+.plain { list-style: none; padding: 0; }

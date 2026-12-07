@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const studies = (await getCollection("work", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+<Base title="Sean Barrett">
+  <section class="hero">
+    <p class="eyebrow">Design leader · Baltimore</p>
+    <!-- PLACEHOLDER: positioning line, to be written in phase 2 -->
+    <h1>Design leader who builds teams that run without him — and still does the work.</h1>
+    <p class="lede">
+      Placeholder introduction. Two sentences on the scale of teams and problems, and what hiring
+      managers should expect from working with Sean.
+    </p>
+  </section>
+
+  <section aria-labelledby="work-heading">
+    <h2 id="work-heading">Selected work</h2>
+    <p class="note">
+      Full case studies are password protected. The password is on my resume, or
+      <a href="/contact/">ask me for it</a>.
+    </p>
+    <ul class="cards">
+      {studies.map((s) => (
+        <li class="card">
+          <p class="kind">{s.data.kind}</p>
+          <h3><a href={`/work/${s.id}/`}>{s.data.title}</a></h3>
+          <p>{s.data.summary}</p>
+          <p class="meta">{s.data.role} · {s.data.timeframe}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

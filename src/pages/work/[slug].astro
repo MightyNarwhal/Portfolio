@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const studies = await getCollection("work", ({ data }) => !data.draft);
+  return studies.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.summary} noindex>
+  <article class="case-study">
+    <p class="kind">{entry.data.kind}</p>
+    <h1>{entry.data.title}</h1>
+    <p class="meta">{entry.data.role} · {entry.data.timeframe}</p>
+    <Content />
+  </article>
+  <p><a href="/work/">← All case studies</a></p>
+</Base>

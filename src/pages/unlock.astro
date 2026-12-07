@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Case studies" noindex>
+  <section class="unlock">
+    <h1>Case studies are password protected</h1>
+    <p>The password is on my resume. If you don't have it, <a href="/contact/">get in touch</a>.</p>
+
+    <p id="error" class="error" role="alert" hidden>That password didn't work. Check it and try again.</p>
+    <p id="unavailable" class="error" role="alert" hidden>
+      Case studies are temporarily unavailable. Please try again later or <a href="/contact/">contact me</a>.
+    </p>
+
+    <form method="post" action="/api/unlock">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <input id="next" name="next" type="hidden" value="/work/" />
+      <button type="submit">View case studies</button>
+    </form>
+  </section>
+
+  <script is:inline>
+    // Carry the page the visitor asked for, and show any error from the gate.
+    const params = new URLSearchParams(location.search);
+    const next = params.get("next");
+    if (next && next.startsWith("/work")) document.getElementById("next").value = next;
+    const err = params.get("error");
+    if (err === "invalid") document.getElementById("error").hidden = false;
+    if (err === "unavailable") document.getElementById("unavailable").hidden = false;
+  </script>
+</Base>

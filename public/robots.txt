@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /work/
+Disallow: /unlock/
+Disallow: /api/
